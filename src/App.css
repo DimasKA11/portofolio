@@ -1,0 +1,1064 @@
+/* Tata letak dan warna. Semua gerakan ada di animasi.css. */
+
+/* Palet: #3d9bff, #1f62b5, #111823, #ffffff. Abu-abu di bawah = campuran #111823 dan putih.
+   Biru = warna utama: link, ikon, garis fokus, dan pekerjaan yang masih berjalan.
+   Oranye, biru, hijau, cokelat = empat pasang kabel UTP, hanya untuk membedakan perangkat. */
+:root {
+  color-scheme: light;
+  --bg: #f3f4f4; /* putih dengan sedikit #111823, supaya kartu putih terlihat */
+  --surface: #ffffff; /* kartu dan panel */
+  --ink: #111823; /* teks utama */
+  --muted: #414650; /* teks keterangan */
+  --line: #cfd1d3; /* garis pemisah */
+  --utama: #1f62b5;
+  --orange: #a85a00;
+  --blue: #2a6885;
+  --green: #0d7348;
+  --brown: #7a4b2a;
+  --gelap: #111823; /* rak, terminal, dan ruang server */
+  --terang: #ffffff; /* teks di atas --gelap */
+  --led: #3d9bff; /* tanda dan teks biru di atas --gelap */
+  --lampu: #3ddbc4; /* lampu perangkat. Toska, karena lampu merah di server berarti rusak */
+  --segi-enam: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  --head: 'Chakra Petch', system-ui, sans-serif; /* font judul */
+  --mono: 'JetBrains Mono', ui-monospace, monospace; /* angka, tahun, dan terminal */
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font:
+    500 1.0625rem/1.6 'Zen Kaku Gothic New',
+    system-ui,
+    sans-serif;
+}
+.wrap {
+  width: min(1080px, 100% - 2rem);
+  margin-inline: auto;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--head);
+  font-weight: 700;
+  line-height: 1.1;
+  margin: 0;
+  text-wrap: balance;
+}
+h1 {
+  font-size: clamp(2.75rem, 7vw, 4.75rem);
+  letter-spacing: -0.015em;
+}
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.375rem);
+}
+h3 {
+  font-size: 1.375rem;
+}
+p {
+  margin: 0;
+  max-width: 62ch;
+}
+ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+a {
+  color: var(--utama);
+  text-underline-offset: 0.2em;
+}
+:focus-visible {
+  outline: 3px solid var(--utama);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+[id] {
+  scroll-margin-top: 5.5rem;
+}
+
+/* ===== Bagian halaman ===== */
+/* Tiap bagian minimal setinggi layar. Urutan lapisannya: latar (0), hujan (1), isi (2).
+   .bagian sengaja tanpa z-index dan tanpa overflow, supaya bukitnya bisa naik ke bagian sebelumnya. */
+.bagian {
+  position: relative;
+  display: grid;
+  grid-template-columns: 100%;
+  min-height: 100svh;
+  scroll-margin-top: 0;
+}
+.isi {
+  position: relative;
+  z-index: 2;
+  align-self: center;
+  padding-block: 6.5rem 7rem; /* atasnya untuk navbar, bawahnya untuk bukit berikutnya */
+}
+
+/* ===== Latar ===== */
+/* Tiap bagian: lantai berwarna di atas, memudar jadi kabut di bawah, lalu perangkat berikutnya muncul dari kabut itu.
+   Warnanya sengaja pucat supaya tulisan di atasnya tetap terbaca. */
+.latar {
+  --kabut: #f3f4f4;
+  --lantai: #cfd1d3;
+  --kilap: 60%; /* terangnya tepi lantai dan celah rak */
+  --campur: #ffffff; /* warna tepi lantai dan celah rak */
+  --kotak: rgb(255 255 255 / 0.3);
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  overflow-x: clip;
+  pointer-events: none;
+}
+/* Biru penuh, tidak dipudarkan ke putih */
+.latar:is(.awan, .gudang, .antena) {
+  --lantai: #3d9bff;
+  --kabut: #3d9bff;
+  --kotak: rgb(17 24 35 / 0.07);
+}
+.latar:is(.kampus, .kabel) {
+  --lantai: #d7d9da;
+}
+.latar.rak {
+  --lantai: #b8babd;
+}
+.latar.ruang {
+  --lantai: var(--gelap);
+  --kilap: 17%;
+}
+/* Garis kotak-kotak tipis, seperti lantai ruang server */
+.lantai {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, var(--kotak) 1px, transparent 1px) 50% 0 / 60px 60px,
+    linear-gradient(var(--kotak) 1px, transparent 1px) 50% 0 / 60px 60px,
+    linear-gradient(var(--lantai), var(--kabut) min(85%, 85svh));
+}
+.ruang .lantai {
+  background:
+    linear-gradient(90deg, rgb(61 155 255 / 0.08) 1px, transparent 1px) 50% 0 / 60px 60px,
+    linear-gradient(rgb(61 155 255 / 0.08) 1px, transparent 1px) 50% 0 / 60px 60px,
+    var(--lantai);
+}
+.langit {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  width: 100%;
+  height: 100svh;
+}
+.tingkat {
+  --isi: color-mix(in srgb, var(--lantai) var(--pekat, 100%), var(--kabut));
+  position: absolute;
+  bottom: calc(100% - 1px);
+  width: 100%;
+  height: 60svh;
+  overflow: visible;
+  fill: var(--isi);
+}
+.jauh {
+  --pekat: 30%;
+}
+.sedang {
+  --pekat: 55%;
+}
+.dekat {
+  --pekat: 80%;
+}
+/* Perpindahan antara biru dan warna lain ditulis sendiri, karena campuran otomatisnya jadi pucat */
+.latar:is(.gudang, .antena) {
+  .jauh {
+    --isi: #dddfe0;
+  }
+  .sedang {
+    --isi: #cbcdcf;
+  }
+  .dekat {
+    --isi: #b8babd;
+  }
+  .depan {
+    --campur: #1f62b5;
+  }
+}
+.latar:is(.menara, .kampus) :is(.jauh, .sedang, .dekat) {
+  --campur: #1f62b5;
+}
+.latar:is(.menara, .kampus) .jauh {
+  --isi: #3a97fa;
+}
+.latar:is(.menara, .kampus) .sedang {
+  --isi: #3690f0;
+}
+.latar:is(.menara, .kampus) .dekat {
+  --isi: #3288e2;
+}
+.ruang .jauh {
+  --isi: #2e7dd0;
+}
+.ruang .sedang {
+  --isi: #25507f;
+}
+.ruang .dekat {
+  --isi: #2c323c;
+}
+.latar .garis {
+  fill: none;
+  stroke: var(--isi);
+  stroke-width: 5;
+  stroke-linecap: round;
+}
+.tingkat .tepi {
+  fill: none;
+  stroke: color-mix(in srgb, var(--campur) var(--kilap), var(--isi));
+  stroke-width: 2;
+}
+/* Campuran warna, bukan opacity: ratusan bentuk transparan membuat scroll pertama berat */
+.celah {
+  fill: color-mix(in srgb, var(--campur) calc(var(--kilap) * 0.7), var(--isi));
+}
+.led {
+  fill: #178c7d;
+}
+:is(.jauh, .sedang) .led {
+  fill: color-mix(in srgb, #178c7d 45%, var(--isi));
+}
+/* Di atas perangkat biru, toska kurang terlihat */
+:is(.menara, .kampus) :is(.jauh, .sedang, .dekat) .led {
+  fill: #ffffff;
+}
+.ruang .led {
+  fill: var(--lampu);
+}
+/* Deretan rak di dasar halaman */
+.lorong {
+  position: absolute;
+  z-index: 1;
+  bottom: 0;
+  width: 100%;
+  height: 30svh;
+  overflow: visible;
+  --isi: #1c232e;
+  fill: var(--isi);
+}
+.bola {
+  fill: none;
+  stroke: #3187e3;
+  stroke-width: 3;
+}
+.bola :first-child {
+  fill: #3894f5;
+}
+.latar g.awan {
+  fill: #ffffff;
+}
+.satelit {
+  --isi: #111823;
+  fill: var(--isi);
+}
+
+/* ===== Hujan di atas latar, di belakang isi ===== */
+.hujan {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+/* Lurus ke bawah: hujannya jadi aliran data */
+.tirai-hujan {
+  position: absolute;
+  inset: 0;
+}
+.tirai-hujan i {
+  position: absolute;
+  top: -20px;
+  border-radius: 2px;
+  background: linear-gradient(transparent, rgb(17 24 35 / 0.45));
+}
+.kilat,
+.kilau {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.kilat {
+  fill: none;
+  stroke: var(--utama);
+  stroke-width: 2;
+  filter: drop-shadow(0 0 6px var(--utama));
+}
+.kilat path {
+  vector-effect: non-scaling-stroke;
+}
+.kilau {
+  background: radial-gradient(rgb(61 155 255 / 0.2), transparent);
+}
+
+/* ===== Navbar (gaya tombolnya di components/PillNav.css) ===== */
+header {
+  position: fixed;
+  inset: 1rem 0 auto;
+  z-index: 10;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+header nav {
+  pointer-events: auto;
+}
+
+/* ===== Hero ===== */
+.hero {
+  display: grid;
+  gap: 2.5rem;
+  align-items: center;
+}
+/* Foto muka berbentuk segi enam, sama dengan bagian Skills. Tepi putihnya dari padding. */
+.potret {
+  width: min(11rem, 22svh);
+  margin-bottom: 1.25rem;
+  padding: 6px;
+  background: var(--surface);
+  clip-path: var(--segi-enam);
+}
+.potret img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 0.866;
+  object-fit: cover;
+  object-position: 50% 25%; /* muka biasanya di bagian atas foto */
+  clip-path: var(--segi-enam);
+}
+.role {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin: 0.75rem 0 1.25rem;
+}
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 1.75rem;
+}
+.btn {
+  padding: 0.7rem 1.25rem;
+  border: 2px solid var(--ink);
+  border-radius: 6px;
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+}
+.btn.main {
+  background: var(--ink);
+  color: var(--bg);
+}
+.btn:hover {
+  border-color: var(--utama);
+}
+
+/* ===== Rak server di hero ===== */
+.topo svg {
+  display: block;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  overflow: visible;
+}
+/* Papan nama tiap perangkat, berubah gelap saat ditunjuk */
+.papan rect {
+  fill: var(--surface);
+}
+.papan text {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--ink);
+  stroke: none;
+  text-anchor: middle;
+}
+.topo a:is(:hover, :focus-visible) .papan {
+  rect {
+    fill: var(--ink);
+  }
+  text {
+    fill: var(--surface);
+  }
+}
+.lampu-rak {
+  fill: var(--lampu);
+}
+.rekam {
+  fill: #ff4654;
+}
+/* Warna kabel lebih terang dari ikonnya, supaya terlihat di atas garis tepi gelap */
+.cable {
+  stroke: color-mix(in srgb, var(--warna), #ffffff 45%);
+  stroke-width: 3.5;
+}
+.packet {
+  stroke: #ffffff;
+  stroke-width: 5;
+  stroke-dasharray: 5 200;
+  stroke-dashoffset: 6;
+}
+figcaption {
+  width: fit-content;
+  margin: 1rem auto 0;
+  padding: 0.5rem 0.75rem;
+  border-radius: 6px;
+  background: var(--surface);
+  text-align: center;
+  font-size: 0.9375rem;
+  color: var(--muted);
+}
+figure {
+  margin: 0;
+}
+
+/* Pilihan warna untuk kartu, baris, dan diagram */
+.oranye {
+  --warna: var(--orange);
+}
+.biru {
+  --warna: var(--blue);
+}
+.hijau {
+  --warna: var(--green);
+}
+.cokelat {
+  --warna: var(--brown);
+}
+
+/* Kata kunci singkat di beberapa bagian */
+.kunci {
+  font: 500 0.875rem/1.5 var(--mono);
+}
+
+/* ===== Pengalaman: grafik waktu ===== */
+/* Kolomnya: nama pekerjaan, grafik, lama kerja */
+.riwayat {
+  --kolom: minmax(0, 19rem) 1fr 10.5rem;
+  margin-top: 1.75rem;
+  padding: 0.5rem 1.25rem;
+  border-radius: 6px;
+  background: var(--surface);
+}
+.riwayat ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+.riwayat li,
+.sumbu {
+  display: grid;
+  gap: 0.5rem 1.5rem;
+}
+.riwayat li {
+  grid-template-columns: 1fr auto;
+  padding-block: 0.9rem;
+  border-top: 1px solid var(--line);
+}
+.riwayat li:first-child {
+  border-top: 0;
+}
+.riwayat h3 {
+  font-size: 1.125rem;
+}
+.riwayat li p {
+  font-size: 0.9375rem;
+  line-height: 1.45;
+  color: var(--muted);
+}
+.riwayat li .kunci {
+  margin-top: 0.2rem;
+  font-size: 0.8125rem;
+}
+.lama {
+  grid-area: 1 / 2;
+  max-width: 8.75rem;
+  text-align: right;
+}
+.lama strong {
+  display: block;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  font-family: var(--mono);
+}
+/* Garis tegak = pergantian tahun */
+.lajur {
+  position: relative;
+  grid-column: 1 / -1;
+  align-self: center;
+  height: 1.5rem;
+  background: repeating-linear-gradient(90deg, var(--line) 0 1px, transparent 1px calc(100% / var(--tahun)));
+}
+.batang {
+  position: absolute;
+  inset-block: 0.25rem;
+  min-width: 6px;
+  background: var(--ink);
+  transform-origin: left;
+}
+.batang.kini {
+  background: var(--utama);
+}
+.sumbu {
+  display: none;
+}
+.now {
+  color: var(--utama);
+  font-weight: 700;
+}
+
+/* ===== Pekerjaan: rak server ===== */
+.rak:not(.latar) {
+  margin-top: 1.75rem;
+  padding: 0.75rem 1.75rem;
+  border-radius: 8px;
+  /* Lubang baut di kiri dan kanan */
+  background:
+    radial-gradient(circle, #646973 3px, transparent 3.5px) 0 0 / 1.75rem 1.75rem repeat-y,
+    radial-gradient(circle, #646973 3px, transparent 3.5px) 100% 0 / 1.75rem 1.75rem repeat-y,
+    var(--gelap);
+}
+.unit {
+  margin-block: 0.4rem;
+  border-radius: 4px;
+  background: #1c232e;
+  color: var(--terang);
+}
+.unit:target {
+  outline: 3px solid var(--led);
+}
+.unit summary {
+  display: grid;
+  grid-template-columns: auto auto 1fr auto;
+  align-items: center;
+  gap: 0.25rem 1rem;
+  padding: 0.9rem 1rem;
+  list-style: none;
+  cursor: pointer;
+}
+.unit summary::-webkit-details-marker {
+  display: none;
+}
+.unit .kunci {
+  grid-area: 2 / 3 / auto / -1;
+  color: #b8babd;
+}
+.unit :is(.lampu, .ubin) {
+  grid-row: 1 / span 2;
+}
+.lampu {
+  width: 0.6rem;
+  height: 0.6rem;
+  border-radius: 50%;
+  background: var(--lampu);
+}
+/* Alas putih supaya logo berwarna terlihat di atas warna gelap */
+.ubin {
+  padding: 0.4rem;
+  border-radius: 6px;
+  background: var(--surface);
+}
+.ventilasi {
+  display: none;
+}
+.unit h3 {
+  font-size: 1.1875rem;
+}
+.buka {
+  white-space: nowrap;
+  font: 700 0.875rem var(--mono);
+  color: var(--led);
+}
+.buka::after {
+  content: ' +';
+}
+[open] .buka::after {
+  content: ' -';
+}
+.laci {
+  padding: 1.25rem 1.5rem;
+  border-top: 5px solid var(--warna);
+  border-radius: 0 0 4px 4px;
+  background: var(--surface);
+  color: var(--ink);
+}
+.laci .tempat {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+}
+.laci .foto {
+  display: block;
+  width: min(100%, 26rem);
+  margin-bottom: 1rem;
+  border-radius: 6px;
+}
+.dots li {
+  position: relative;
+  padding-left: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+.dots li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.65em;
+  width: 0.4rem;
+  height: 0.4rem;
+  background: var(--warna, var(--muted));
+}
+
+.tiket {
+  margin-top: 1.25rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+.tiket dt {
+  color: var(--warna);
+}
+.tiket dd {
+  margin-bottom: 0.6rem;
+  color: inherit;
+}
+
+/* ===== Pendidikan: tahun besar tanpa kartu ===== */
+.sekolah {
+  display: grid;
+  gap: 2.5rem;
+  list-style: none;
+  margin: 2rem 0 0;
+  padding: 0;
+}
+.sekolah li {
+  display: grid;
+  gap: 0.75rem 3rem;
+  align-items: center;
+}
+.tahun {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  max-width: none;
+  font: 700 clamp(2.5rem, 7.5vw, 5.25rem)/1 var(--head);
+  color: var(--utama);
+}
+.tahun span {
+  flex: 0 1 4rem;
+  height: 5px;
+  background: var(--ink);
+}
+.sekolah h3 {
+  font-size: 1.5rem;
+}
+.sekolah .kunci {
+  margin-top: 0.35rem;
+  font-weight: 700;
+}
+
+/* ===== Sertifikat ===== */
+.certs {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem;
+  margin-top: 1.75rem;
+}
+.certs li {
+  background: var(--surface);
+  border-radius: 12px;
+  padding: 1rem 1rem 1.25rem;
+}
+.certs p {
+  margin-block: 0.35rem 0.5rem;
+  color: var(--muted);
+}
+.certs h3 {
+  font-size: 1.0625rem;
+}
+/* Sertifikat utama */
+.utama li:first-child {
+  grid-column: span 2;
+
+  h3 {
+    font-size: 1.5rem;
+  }
+}
+/* Di HP, kartu terakhir yang sendirian dilebarkan */
+.utama li:last-child:nth-child(even) {
+  grid-column: span 2;
+}
+.certs-lain {
+  margin-top: 1.5rem;
+
+  summary {
+    display: table; /* selebar tulisannya, tanpa segitiga bawaan */
+    margin-inline: auto;
+    background: var(--surface);
+    cursor: pointer;
+  }
+  &[open] summary {
+    display: none;
+  }
+  h3 {
+    font-size: 1rem;
+  }
+}
+/* Bingkai foto seukuran kertas A4 mendatar. Foto tegak tetap terlihat utuh. */
+.cert-foto {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 1.414;
+  margin-bottom: 1rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--bg);
+  overflow: hidden;
+}
+.cert-foto img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: contain;
+}
+.cert-foto svg {
+  width: 5rem;
+  fill: none;
+  stroke: var(--utama);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.6;
+}
+
+/* ===== Keahlian: sarang lebah ===== */
+/* Satu segi enam = dua kolom, jadi baris berikutnya bisa bergeser setengah segi enam.
+   --muat = jumlah segi enam per baris. Kalau diubah, ubah juga nth-child di bawahnya. */
+.sarang {
+  --muat: 2;
+  display: grid;
+  grid-template-columns: repeat(calc(var(--muat) * 2 + 1), 1fr);
+  margin-top: 1.75rem;
+  padding-bottom: 3rem;
+}
+.sarang li {
+  grid-column: span 2;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  aspect-ratio: 0.866;
+  margin: 0 3px -25%; /* baris berikutnya masuk ke sela-sela segi enam */
+  padding-inline: 0.6rem;
+  background: var(--surface);
+  clip-path: var(--segi-enam);
+  text-align: center;
+}
+.sarang img {
+  margin-bottom: 0.5rem;
+}
+.sarang strong {
+  line-height: 1.2;
+}
+.sarang small {
+  font-size: 0.8125rem;
+  line-height: 1.3;
+  color: var(--muted);
+}
+@media (max-width: 759px) {
+  .sarang li:nth-child(4n + 3) {
+    grid-column: 2 / span 2;
+  }
+}
+
+/* ===== Proyek dan organisasi: layar terminal ===== */
+.terminal {
+  margin-top: 1.75rem;
+  padding: 1.25rem;
+  border-radius: 8px;
+  background: var(--gelap);
+  color: var(--terang);
+  font: 500 1rem/1.5 var(--mono);
+}
+.terminal b {
+  color: var(--led);
+}
+.terminal ul {
+  margin-block: 1rem;
+}
+.terminal li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 0 1rem;
+  align-items: center;
+  padding-block: 0.6rem;
+}
+.terminal .ubin {
+  grid-row: span 2;
+}
+.terminal li span {
+  font-size: 0.9375rem;
+  color: #b8babd;
+}
+.kursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.1em;
+  vertical-align: text-bottom;
+  background: var(--led);
+}
+
+dl {
+  margin: 0;
+}
+dt {
+  font-weight: 700;
+}
+dd {
+  margin: 0 0 1rem;
+  color: var(--muted);
+}
+
+/* ===== Kontak: di dalam ruang server ===== */
+footer {
+  color: var(--terang);
+}
+footer a {
+  color: inherit;
+}
+.kontak {
+  display: grid;
+  gap: 2.5rem 4rem;
+  margin-top: 1.75rem;
+  padding-bottom: 14svh; /* ruang untuk deretan rak di dasar halaman */
+}
+.kontak h3 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+}
+.kontak :is(p, dt) {
+  color: #b8babd;
+}
+.kontak .btn {
+  color: inherit;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  border-color: #70747b;
+}
+.kontak .btn img {
+  filter: brightness(0) invert(1); /* semua ikon putih polos */
+}
+/* Email jadi tombol utama */
+.kontak li:first-child .btn {
+  border-color: var(--surface);
+  background: var(--surface);
+  color: var(--ink);
+}
+.kontak li:first-child img {
+  filter: none;
+}
+.kontak .btn:hover {
+  border-color: var(--led);
+}
+.kontak dl {
+  margin: 0;
+}
+.kontak dl > div {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 1rem;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid #353c46;
+}
+.kontak dd {
+  margin: 0;
+  color: var(--terang);
+  overflow-wrap: anywhere;
+}
+.kontak dd a {
+  text-decoration-color: #70747b;
+  text-underline-offset: 0.25em;
+}
+.kontak dd a:hover {
+  text-decoration-color: var(--led);
+}
+
+/* Hanya tampil kalau perangkat meminta animasi dikurangi */
+.tombol-gerak {
+  position: fixed;
+  left: 1rem;
+  bottom: 1rem;
+  z-index: 10;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.9375rem;
+  background: var(--surface);
+}
+
+/* ===== Maskot di pojok kanan bawah ===== */
+.pojok {
+  --lebar: 5.5rem;
+  position: fixed;
+  right: 0.25rem;
+  bottom: 0;
+  z-index: 9; /* di bawah menu */
+  width: var(--lebar);
+  pointer-events: none; /* isi di belakangnya tetap bisa diklik */
+}
+.pojok svg {
+  display: block;
+  width: 100%;
+}
+.balon {
+  position: absolute;
+  right: 0.25rem;
+  bottom: calc(100% + 0.6rem);
+  width: max-content;
+  max-width: 10.5rem;
+  padding: 0.45rem 0.8rem;
+  border: 2px solid var(--ink);
+  border-radius: 14px;
+  background: var(--surface);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.3;
+}
+/* Ekor balon, menunjuk ke kepala maskot */
+.balon::after {
+  content: '';
+  position: absolute;
+  right: calc(var(--lebar) / 2 - 0.5rem);
+  bottom: -0.5rem;
+  width: 0.8rem;
+  height: 0.8rem;
+  border: solid var(--ink);
+  border-width: 0 2px 2px 0;
+  background: var(--surface);
+  transform: skewY(35deg) rotate(20deg);
+}
+.pojok button {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 1.75rem;
+  height: 1.75rem;
+  padding: 0;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  background: var(--surface);
+  color: var(--ink);
+  font: 700 1.125rem/1 var(--head);
+  cursor: pointer;
+  pointer-events: auto;
+}
+
+/* ===== Layar lebar ===== */
+@media (min-width: 760px) {
+  .pojok {
+    --lebar: 10.5rem;
+  }
+  .hero {
+    grid-template-columns: 1fr 1fr;
+  }
+  .kontak {
+    grid-template-columns: 1fr 1fr;
+  }
+  .sekolah li {
+    grid-template-columns: minmax(0, 7fr) 5fr;
+  }
+  .sarang {
+    --muat: 4;
+    width: min(100%, 46rem);
+    margin-inline: auto;
+  }
+  .terminal {
+    padding: 1.75rem 2rem;
+  }
+  .terminal li {
+    grid-template-columns: auto 1fr 1fr;
+  }
+  .terminal .ubin {
+    grid-row: auto;
+  }
+  .certs {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .utama li:first-child {
+    grid-row: span 2;
+  }
+  .utama li:last-child:nth-child(even) {
+    grid-column: auto;
+  }
+  .certs-lain .certs {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+@media (min-width: 760px) and (max-width: 1099px) {
+  .sarang li:nth-child(8n + 5) {
+    grid-column: 2 / span 2;
+  }
+}
+@media (min-width: 1100px) {
+  .sarang {
+    --muat: 6;
+    width: auto;
+  }
+  .sarang li:nth-child(12n + 7) {
+    grid-column: 2 / span 2;
+  }
+}
+/* Grafik waktu dan rak server butuh lebar, jadi di tablet masih memakai susunan HP */
+@media (min-width: 1000px) {
+  .riwayat li,
+  .sumbu {
+    grid-template-columns: var(--kolom);
+    align-items: center;
+  }
+  .lama {
+    grid-area: auto;
+    max-width: none;
+    white-space: nowrap;
+  }
+  .riwayat {
+    padding-inline: 1.75rem;
+  }
+  .lajur {
+    grid-column: auto;
+    align-self: stretch;
+    height: auto;
+    margin-block: -0.9rem; /* garis tahunnya menyambung antar baris */
+  }
+  .batang {
+    inset-block: 50% auto;
+    height: 1.25rem;
+    margin-top: -0.625rem;
+  }
+  .sumbu {
+    display: grid;
+    padding-block: 0.75rem 0.5rem;
+    font: 700 0.875rem var(--mono);
+    color: var(--muted);
+  }
+  .sumbu div {
+    grid-column: 2;
+    display: grid;
+    grid-auto-columns: 1fr;
+    grid-auto-flow: column;
+  }
+  .unit summary {
+    grid-template-columns: auto auto 11rem 1fr 8rem auto;
+  }
+  .unit .kunci {
+    grid-area: auto;
+  }
+  .unit :is(.lampu, .ubin) {
+    grid-row: auto;
+  }
+  .ventilasi {
+    display: block;
+    height: 1.75rem;
+    background: radial-gradient(circle, var(--gelap) 2.5px, transparent 3px) 0 0 / 9px 9px;
+  }
+}

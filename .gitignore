@@ -1,0 +1,9 @@
+# Paket dan hasil build, dibuat ulang dengan npm install dan npm run build
+node_modules
+dist
+.vercel
+
+# Catatan dan setelan Claude, cukup di laptop
+.claude
+CLAUDE.md
+AGENTS.md
