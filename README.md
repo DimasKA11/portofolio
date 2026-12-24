@@ -14,9 +14,8 @@ npm test         # cek data di isi.js
 npm run build    # hasil jadi ada di folder dist/
 ```
 
-Saat `npm run dev`, animasi selalu jalan. Di website jadinya (`npm run preview` atau yang sudah online),
-animasi mengikuti setelan perangkat. Kalau diam, klik tombol "Turn on animations" di pojok kiri bawah.
-Untuk seterusnya di Windows: Settings > Accessibility > Visual effects > Animation effects.
+Animasi menyala untuk semua pengunjung. Yang perangkatnya meminta gerakan dikurangi (di Windows: Animation effects mati)
+mendapat tombol "Turn off animations" di pojok kiri bawah. Untuk melihat versi diam, buka alamat dengan `?animation=off`.
 
 ## Isi folder
 

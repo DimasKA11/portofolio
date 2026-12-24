@@ -10,7 +10,7 @@ import Hujan from './components/Hujan.jsx';
 import MaskotPojok from './components/MaskotPojok.jsx';
 import Pembuka from './components/Pembuka.jsx';
 import PillNav from './components/PillNav.jsx';
-import { diam, dipaksa } from './gerak.js';
+import { diam, perluTombol } from './gerak.js';
 import { useMenuAktif, useMuncul, useScrollHalus } from './hooks.js';
 
 // href harus sama dengan id bagiannya
@@ -72,8 +72,8 @@ export default function App() {
       <MaskotPojok aktif={aktif} />
 
       {/* Hanya muncul kalau perangkat pengunjung meminta animasi dikurangi */}
-      {(diam || dipaksa) && (
-        <a className="btn tombol-gerak" href={diam ? '?animation=on' : '?'}>
+      {perluTombol && (
+        <a className="btn tombol-gerak" href={diam ? '?' : '?animation=off'}>
           {diam ? 'Turn on animations' : 'Turn off animations'}
         </a>
       )}
