@@ -155,6 +155,52 @@ export const keahlian = [
   { nama: 'Adobe Creative Suite', keterangan: 'Graphic design', logo: '/logos/design.svg' }
 ];
 
+/* Proyek dari GitHub. Yang paling atas tampil paling dulu.
+   gambar:  screenshot 960 x 600 di public/projects/. Kalau tidak ada, isi langkah untuk ditampilkan seperti terminal.
+   kode dan situs: link GitHub dan website yang sudah jalan. Kosongkan kalau tidak ada. */
+export const proyek = [
+  {
+    nama: 'Backend CI/CD pipeline',
+    keterangan: 'Builds and redeploys a small API on every push',
+    tahun: '2024',
+    tag: ['Docker', 'GitHub Actions', 'Prometheus', 'Grafana'],
+    gambar: '',
+    langkah: ['git push', 'docker build', 'docker push', 'docker pull', 'docker run'],
+    kode: 'https://github.com/DimasKA11/magang-kampusgratis-backend',
+    situs: ''
+  },
+  {
+    nama: 'Patoenk-ngan',
+    keterangan: 'Splits group expenses and shows who pays whom',
+    tahun: '2026',
+    tag: ['Next.js', 'TypeScript', 'PostgreSQL'],
+    gambar: '/projects/patoenk-ngan.webp',
+    langkah: [],
+    kode: 'https://github.com/DimasKA11/patoenk-ngan',
+    situs: 'https://patoenk-ngan.vercel.app'
+  },
+  {
+    nama: 'Dompehku',
+    keterangan: 'Offline money tracker for Android',
+    tahun: '2026',
+    tag: ['React Native', 'Expo', 'SQLite'],
+    gambar: '/projects/dompehku.webp',
+    langkah: [],
+    kode: 'https://github.com/DimasKA11/dompehku',
+    situs: ''
+  },
+  {
+    nama: 'TokoKita',
+    keterangan: 'Online store, capstone by a team of five',
+    tahun: '2023',
+    tag: ['React', 'Redux', 'Tailwind CSS'],
+    gambar: '/projects/tokokita.webp',
+    langkah: [],
+    kode: 'https://github.com/DimasKA11/Vocasia-FE1-KEL5',
+    situs: 'https://vocasia-fe-1-kel-5.vercel.app'
+  }
+];
+
 // Proyek kampus dan organisasi. Tampil seperti daftar file di terminal.
 export const kegiatan = [
   { nama: 'Expense tracker app', keterangan: 'Project analyst, 2023', logo: '/logos/wallet.svg' },
@@ -209,6 +255,7 @@ export const kataMaskot = {
   '#work': 'Click a rack unit to open it.',
   '#education': 'Informatics, class of 2025.',
   '#skills': 'The everyday toolkit.',
+  '#projects': 'Built and pushed to GitHub.',
   '#certificates': 'Click one to see it full size.',
   '#contact': 'Say hi by email!'
 };

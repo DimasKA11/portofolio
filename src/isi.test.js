@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { kataMaskot, keahlian, kegiatan, pekerjaan, pendidikan, pengalaman, profil, sertifikat } from './isi.js';
+import { kataMaskot, keahlian, kegiatan, pekerjaan, pendidikan, pengalaman, profil, proyek, sertifikat } from './isi.js';
 import { bulan, labelLama } from './waktu.js';
 
 const TANGGAL = /^20\d\d-(0[1-9]|1[0-2])$/;
@@ -32,6 +32,13 @@ test('id pekerjaan cocok dengan diagram di hero', () => {
 test('maskot punya kata untuk hero dan tiap menu', () => {
   const menu = readFileSync(new URL('./App.jsx', import.meta.url), 'utf8').matchAll(/href: '(#\w+)'/g);
   assert.deepEqual(Object.keys(kataMaskot), ['', ...[...menu].map(m => m[1])]);
+});
+
+test('proyek punya gambar atau langkah, dan linknya https', () => {
+  for (const p of proyek) {
+    assert.ok(p.gambar ? adaDiPublic(p.gambar) : p.langkah.length, `${p.nama}: gambar`);
+    for (const link of [p.kode, p.situs]) if (link) assert.match(link, /^https:\/\//, p.nama);
+  }
 });
 
 test('instagram berupa username saja', () => {

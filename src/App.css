@@ -774,7 +774,59 @@ figure {
   }
 }
 
-/* ===== Proyek dan organisasi: layar terminal ===== */
+/* ===== Proyek dari GitHub: jendela berisi screenshot, keterangannya di bawah tanpa kartu ===== */
+.proyek {
+  display: grid;
+  gap: 2.5rem;
+  margin: 1.75rem 0 3.5rem;
+}
+.jendela {
+  aspect-ratio: 16 / 10;
+  margin-bottom: 1rem;
+  border: 3px solid var(--gelap);
+  border-top-width: 1.5rem; /* bilah jendela */
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--gelap);
+}
+.jendela img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+}
+.jendela ol {
+  display: grid;
+  align-content: space-evenly;
+  height: 100%;
+  margin: 0;
+  padding: 0.5rem 1.5rem 1rem;
+  list-style: none;
+  color: var(--terang);
+  font: 500 clamp(1rem, 2.2vw, 1.375rem) / 1.3 var(--mono);
+}
+.jendela b {
+  color: var(--led);
+}
+.proyek h3 {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.proyek p {
+  margin: 0.25rem 0;
+}
+.proyek a {
+  display: inline-block;
+  margin-right: 1.25rem;
+  padding-block: 0.4rem;
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* ===== Kampus dan organisasi: layar terminal ===== */
 .terminal {
   margin-top: 1.75rem;
   padding: 1.25rem;
@@ -972,6 +1024,10 @@ footer a {
     --muat: 4;
     width: min(100%, 46rem);
     margin-inline: auto;
+  }
+  .proyek {
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem 2.5rem;
   }
   .terminal {
     padding: 1.75rem 2rem;

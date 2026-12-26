@@ -94,7 +94,7 @@ export const useMuncul = () => {
       },
       { threshold: 0.1 }
     );
-    document.querySelectorAll('.riwayat li, .unit, .sekolah li, .sarang li, .terminal li, .certs li, .kontak li').forEach(el => pengamat.observe(el));
+    document.querySelectorAll('.riwayat li, .unit, .sekolah li, .sarang li, .proyek > li, .terminal li, .certs li, .kontak li').forEach(el => pengamat.observe(el));
     return () => pengamat.disconnect();
   }, []);
 };

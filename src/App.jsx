@@ -19,6 +19,7 @@ const MENU = [
   { label: 'Work', href: '#work' },
   { label: 'Education', href: '#education' },
   { label: 'Skills', href: '#skills' },
+  { label: 'Projects', href: '#projects' },
   { label: 'Certificates', href: '#certificates' },
   { label: 'Contact', href: '#contact' }
 ];

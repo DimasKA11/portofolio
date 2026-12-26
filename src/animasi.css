@@ -110,7 +110,7 @@
     }
 
     /* Muncul saat di-scroll. Tiap bagian punya caranya sendiri. */
-    :is(.riwayat li, .unit, .sekolah li, .sarang li, .terminal li, .certs li, .kontak li):not(.muncul) {
+    :is(.riwayat li, .unit, .sekolah li, .sarang li, .proyek > li, .terminal li, .certs li, .kontak li):not(.muncul) {
       opacity: 0;
     }
     .muncul {

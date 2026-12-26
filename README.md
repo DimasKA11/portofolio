@@ -52,6 +52,7 @@ src/
 | Tambah skill | Logo SVG ke `public/logos/` (cari di [simpleicons.org](https://simpleicons.org)), lalu tambah satu baris di `keahlian` di `src/isi.js` |
 | Kata kunci pengalaman, pendidikan, dan pekerjaan | `tag` di `src/isi.js`, paling banyak 4 |
 | Penjelasan pekerjaan di balik "Details" | `tempat`, `poin`, dan `tiket` di `src/isi.js` |
+| Proyek GitHub | Screenshot 960 x 600 ke `public/projects/`, lalu tambah di `proyek` di `src/isi.js` |
 | Foto muka di hero | Gambar ke `public/photos/`, lalu isi `foto: '/photos/dimas.jpg'` di `profil` di `src/isi.js` |
 | Maskot | Gambarnya di `src/components/Maskot.jsx`. Kata-katanya di `kataMaskot` di `src/isi.js`, ukurannya `--lebar` di `.pojok` di `src/App.css` |
 | Foto sertifikat | Gambar ke `public/certificates/`, lalu isi `foto: '/certificates/nama.webp'` di `src/isi.js`. Enam pertama selalu tampil, sisanya di balik "Show all" |
